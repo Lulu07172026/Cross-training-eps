@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cross Training EPS</title>
+<style>
+body{
+font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+background:#eef2f7;
+padding:20px;
+text-align:center;
+}
+h1{
+font-size:36px;
+}
+#chrono{
+font-size:80px;
+font-weight:bold;
+background:white;
+border-radius:20px;
+padding:30px;
+margin:20px auto;
+max-width:400px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+button{
+padding:20px;
+font-size:24px;
+font-weight:bold;
+border:none;
+border-radius:15px;
+margin:10px;
+}
+.start{
+background:#16a34a;
+color:white;
+}
+.stop{
+background:#dc2626;
+color:white;
+}
+</style>
+</head>
+<body>
+
+<h1>Cross Training EPS</h1>
+<p>Juge WOD · AMRAP 12'</p>
+
+<div id="chrono">00:00</div>
+
+<button class="start" onclick="demarrer()">
+Démarrer
+</button>
+
+<button class="stop" onclick="arreter()">
+Stop définitif
+</button>
+
+<p id="etat">
+En attente de départ
+</p>
+
+<script>
+let secondes=0;
+let timer=null;
+let actif=false;
+
+function afficher(){
+let minutes=Math.floor(secondes/60);
+let sec=secondes%60;
+document.getElementById("chrono").innerHTML=
+String(minutes).padStart(2,"0")+":"+
+String(sec).padStart(2,"0");
+}
+
+function demarrer(){
+if(actif) return;
+actif=true;
+document.getElementById("etat").innerHTML="En cours";
+timer=setInterval(()=>{
+secondes++;
+afficher();
+},1000);
+}
+
+function arreter(){
+actif=false;
+clearInterval(timer);
+document.getElementById("etat").innerHTML="Terminé";
+}
+
+document.getElementById("chrono").onclick=function(){
+if(!actif){
+demarrer();
+}
+};
+
+afficher();
+</script>
+
+</body>
+</html>
